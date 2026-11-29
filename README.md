@@ -6,6 +6,7 @@ Tree-sitter grammar for the [Ocean Programming Language](https://ocean-lang.dev)
 
 - All reserved keywords, parameterized integer types (`varint`, `varuint`), `match` (`=>`), and `forward panic`
 - `package` clauses, single and grouped `import` declarations (with `as`, `.`, and `_` aliases)
+- `extern` support in highlight queries: `extern func` definitions, C `extern` declarations (`extern i32 puts(...)`), and `extern.name(...)` calls
 - Nested `/* /* ... */ */` block comments and `//` line comments
 - Inline assembly blocks (`asm <arch>[/<platform>] { ... }`) with braced `${var}` operands, comments, and immediate prefixes
 - Interpreted strings with escapes (including `"/* ... */"` and space literals `' '`), multiline raw strings (`` `...` ``), Unicode identifiers (`XID_Start` / `XID_Continue`), and hex/binary/octal/decimal numeric literals

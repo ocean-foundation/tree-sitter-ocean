@@ -244,3 +244,96 @@ func run(r Result<Optional<int>>) int {
     (operator)
     (identifier)
     (delimiter)))
+
+================================================================================
+Extern declarations, extern func definitions, and extern calls
+================================================================================
+
+package main;
+extern i32 puts(buffer<i8> s);
+extern *void malloc(u64 n);
+extern buffer<i8> getenv(buffer<i8> name);
+extern func double(x i32) i32 { return x * 2; }
+func main() {
+    extern.puts("hi\0".data);
+    v := extern.double(3);
+    io.Println(v);
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (package_clause
+    name: (identifier))
+  (keyword)
+  (identifier)
+  (identifier)
+  (parenthesized
+    (identifier)
+    (operator)
+    (identifier)
+    (operator)
+    (identifier))
+  (delimiter)
+  (keyword)
+  (operator)
+  (identifier)
+  (identifier)
+  (parenthesized
+    (identifier)
+    (identifier))
+  (delimiter)
+  (keyword)
+  (identifier)
+  (operator)
+  (identifier)
+  (operator)
+  (identifier)
+  (parenthesized
+    (identifier)
+    (operator)
+    (identifier)
+    (operator)
+    (identifier))
+  (delimiter)
+  (keyword)
+  (keyword)
+  (identifier)
+  (parenthesized
+    (identifier)
+    (identifier))
+  (identifier)
+  (block
+    (keyword)
+    (identifier)
+    (operator)
+    (number)
+    (delimiter))
+  (keyword)
+  (identifier)
+  (parenthesized)
+  (block
+    (keyword)
+    (delimiter)
+    (identifier)
+    (parenthesized
+      (string
+        (string_content)
+        (escape_sequence))
+      (delimiter)
+      (identifier))
+    (delimiter)
+    (identifier)
+    (operator)
+    (keyword)
+    (delimiter)
+    (identifier)
+    (parenthesized
+      (number))
+    (delimiter)
+    (identifier)
+    (delimiter)
+    (identifier)
+    (parenthesized
+      (identifier))
+    (delimiter)))

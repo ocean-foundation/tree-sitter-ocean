@@ -69,6 +69,17 @@
 (_ (keyword "func") . (identifier) @function)
 (_ (keyword "func") . (parenthesized) . (identifier) @function.method)
 
+; extern.name(...) calls a C-convention function: an extern declaration or an
+; extern func definition. It overrides the method-call rule above.
+(_ (keyword "extern") . (delimiter ".") . (identifier) @function.call . (parenthesized))
+
+; C extern declarations name the function after its result type:
+; extern i32 puts(...), extern *void malloc(...), extern buffer<i8> getenv(...).
+; (extern func name(...) is covered by the func rule above.)
+(_ (keyword "extern") . (identifier) . (identifier) @function . (parenthesized))
+(_ (keyword "extern") . (operator "*") . (identifier) . (identifier) @function . (parenthesized))
+(_ (keyword "extern") . (identifier) . (operator "<") . (identifier) . (operator ">") . (identifier) @function . (parenthesized))
+
 ; Enum variants: a capitalized name after a capitalized type, such as
 ; Shape.Circle or Shape.Circle(1.0).
 ((identifier) @type . (delimiter ".") . (identifier) @variant
