@@ -1,0 +1,38 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "ocean",
+      "camelcase": "Ocean",
+      "title": "Ocean",
+      "scope": "source.ocean",
+      "file-types": ["oc"],
+      "highlights": "queries/highlights.scm",
+      "indents": "queries/indents.scm",
+      "brackets": "queries/brackets.scm",
+      "folds": "queries/folds.scm"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "BSD-3-Clause",
+    "description": "Tree-sitter grammar for the Ocean programming language",
+    "authors": [
+      {
+        "name": "Ocean contributors"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/ocean-foundation/tree-sitter-ocean"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": false,
+    "node": false,
+    "python": false,
+    "rust": false,
+    "swift": false,
+    "zig": false
+  }
+}

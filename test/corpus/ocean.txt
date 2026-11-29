@@ -1,0 +1,246 @@
+================================================================================
+Package, imports, comments, Unicode, strings, chars, numbers, and declarations
+================================================================================
+
+package main;
+import "io";
+import h "net/http";
+import (
+    "strings" as s,
+    . "math"
+    _ "os";
+)
+/***/
+/* stars *** inside **/
+// return string should stay a comment, including n and r
+/* outer /* nested */ still a comment */
+struct Point { x int; }
+func (p Point) Value() int { return p.x; }
+func main() {
+    café := "line\nquote\" /* not a comment */   spaces";
+    empty := "";
+    sp := ' ';
+    slash := '/';
+    字 := '🌊';
+    raw := `hello /* not a comment */
+world`;
+    a := 0x1a.f;
+    b := 1.25e-3;
+    c := '\u0041';
+    w: varint(4) = -3;
+    u: varuint(256) = 0;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (package_clause
+    name: (identifier))
+  (import_declaration
+    (import_spec
+      path: (string
+        (string_content))))
+  (import_declaration
+    (import_spec
+      alias: (identifier)
+      path: (string
+        (string_content))))
+  (import_declaration
+    (import_spec
+      path: (string
+        (string_content))
+      alias: (identifier))
+    (import_spec
+      path: (string
+        (string_content)))
+    (import_spec
+      alias: (identifier)
+      path: (string
+        (string_content))))
+  (block_comment)
+  (block_comment)
+  (line_comment)
+  (block_comment)
+  (keyword)
+  (identifier)
+  (block
+    (identifier)
+    (identifier)
+    (delimiter))
+  (keyword)
+  (parenthesized
+    (identifier)
+    (identifier))
+  (identifier)
+  (parenthesized)
+  (identifier)
+  (block
+    (keyword)
+    (identifier)
+    (delimiter)
+    (identifier)
+    (delimiter))
+  (keyword)
+  (identifier)
+  (parenthesized)
+  (block
+    (identifier)
+    (operator)
+    (string
+      (string_content)
+      (escape_sequence)
+      (string_content)
+      (escape_sequence)
+      (string_content))
+    (delimiter)
+    (identifier)
+    (operator)
+    (string)
+    (delimiter)
+    (identifier)
+    (operator)
+    (character)
+    (delimiter)
+    (identifier)
+    (operator)
+    (character)
+    (delimiter)
+    (identifier)
+    (operator)
+    (character)
+    (delimiter)
+    (identifier)
+    (operator)
+    (raw_string)
+    (delimiter)
+    (identifier)
+    (operator)
+    (number)
+    (delimiter)
+    (identifier)
+    (operator)
+    (number)
+    (delimiter)
+    (identifier)
+    (operator)
+    (character
+      (escape_sequence))
+    (delimiter)
+    (identifier)
+    (delimiter)
+    (keyword)
+    (parenthesized
+      (number))
+    (operator)
+    (operator)
+    (number)
+    (delimiter)
+    (identifier)
+    (delimiter)
+    (keyword)
+    (parenthesized
+      (number))
+    (operator)
+    (number)
+    (delimiter)))
+
+================================================================================
+Match arms, casts, forward panic, generics, and inline assembly blocks
+================================================================================
+
+package main;
+func run(r Result<Optional<int>>) int {
+    match (r) {
+        Result<Optional<int>>.value(v) => return v.unwrap();
+        Result<Optional<int>>.error(m) => return panic m;
+    }
+    forward panic check();
+    asm x86_64/linux {
+        mov rax, 1 # } comment
+        { nested } "}"
+    }
+    asm aarch64/macos {
+        ldr x19, ${data}
+        sub sp, sp, #64
+    }
+    asm aarch64 { mov x0, #0 }
+    return (0->i8) -> int;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (package_clause
+    name: (identifier))
+  (keyword)
+  (identifier)
+  (parenthesized
+    (identifier)
+    (identifier)
+    (operator)
+    (identifier)
+    (operator)
+    (identifier)
+    (operator))
+  (identifier)
+  (block
+    (keyword)
+    (parenthesized
+      (identifier))
+    (block
+      (identifier)
+      (operator)
+      (identifier)
+      (operator)
+      (identifier)
+      (operator)
+      (delimiter)
+      (identifier)
+      (parenthesized
+        (identifier))
+      (operator)
+      (keyword)
+      (identifier)
+      (delimiter)
+      (identifier)
+      (parenthesized)
+      (delimiter)
+      (identifier)
+      (operator)
+      (identifier)
+      (operator)
+      (identifier)
+      (operator)
+      (delimiter)
+      (identifier)
+      (parenthesized
+        (identifier))
+      (operator)
+      (keyword)
+      (keyword)
+      (identifier)
+      (delimiter))
+    (identifier)
+    (keyword)
+    (identifier)
+    (parenthesized)
+    (delimiter)
+    (asm_statement
+      arch: (identifier)
+      platform: (identifier)
+      body: (asm_body))
+    (asm_statement
+      arch: (identifier)
+      platform: (identifier)
+      body: (asm_body))
+    (asm_statement
+      arch: (identifier)
+      body: (asm_body))
+    (keyword)
+    (parenthesized
+      (number)
+      (operator)
+      (identifier))
+    (operator)
+    (identifier)
+    (delimiter)))

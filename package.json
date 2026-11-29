@@ -1,0 +1,17 @@
+{
+  "name": "tree-sitter-ocean",
+  "version": "0.1.0",
+  "description": "Tree-sitter grammar for the Ocean programming language",
+  "license": "BSD-3-Clause",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ocean-foundation/tree-sitter-ocean.git"
+  },
+  "scripts": {
+    "generate": "tree-sitter generate --abi 14",
+    "test": "tree-sitter test"
+  },
+  "devDependencies": {
+    "tree-sitter-cli": "0.25.10"
+  }
+}
